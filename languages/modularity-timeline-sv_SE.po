@@ -153,3 +153,6 @@ msgstr ""
 #: source/php/AcfFields/php/timeline.php:312
 msgid "Highlight this event as being the current one"
 msgstr ""
+
+msgid "Add an event to display the timeline."
+msgstr "Lägg till en händelse för att visa tidslinjen."

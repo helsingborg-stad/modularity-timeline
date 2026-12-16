@@ -1,10 +1,24 @@
+@if (empty($events))
+    @if (current_user_can('edit_modules'))
+        @notice([
+            'type' => 'info',
+            'message' => [
+                'title' => __('Timeline', 'modularity-timeline'),
+                'text' => __('Add an event to display the timeline.', 'modularity-timeline'),
+            ],
+            'icon' => ['name' => 'info'],
+        ])
+        @endnotice
+    @endif
+    @php return; @endphp
+@endif
 <div class="{{ $classes }}" {!! $attributes !!}>
-    @if (!$hideTitle && !empty($post_title))
+    @if (!$hideTitle && !empty($postTitle))
 		@typography([
 			'element' => 'h4',
 			'variant' => 'h4'
 		])
-			{!! apply_filters('the_title', $post_title) !!}
+			{!! $postTitle !!}
 		@endtypography
     @endif
 

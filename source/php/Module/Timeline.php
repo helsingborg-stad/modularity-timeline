@@ -33,9 +33,9 @@ class Timeline extends \Modularity\Module
         foreach ($events as &$event) {
             $event['image_grid'] = 'grid-md-12';
             $event['content_grid'] = 'grid-md-12';
-            $event['format'] = get_field('timeline_format', $this->ID);
+            $event['format'] = $fields['timeline_format'] ?? false;
             $eventTimeDate = $event['format'] ? substr($event['timestamp'], 0, -3) : $event['date'];
-            $event['timelineDate'] = $this->timelineDate($this->ID, $eventTimeDate);
+            $event['timelineDate'] = $this->formatDate($eventTimeDate, $event['format'], $fields['timeline_date_format'] ?? '');
             if (!empty($event['image']) && isset($event['image']['ID'])) {
                 $event['imageSrc'] = ImageComponentContract::factory(
                     $event['image']['ID'],
@@ -67,8 +67,12 @@ class Timeline extends \Modularity\Module
      */
     public function timelineDate($id, $date): string
     {
-        if (!get_field('timeline_format', $id)) {
-            $format = get_field('timeline_date_format', $id);
+        return $this->formatDate($date, get_field('timeline_format', $id), get_field('timeline_date_format', $id));
+    }
+
+    private function formatDate($date, $useTimestamp, $format): string
+    {
+        if (!$useTimestamp) {
             switch ($format) {
                 case 'dm':
                     $date = '<span>' . mysql2date('d M', $date, true) . '</span>';
