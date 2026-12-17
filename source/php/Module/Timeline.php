@@ -47,6 +47,12 @@ class Timeline extends \Modularity\Module
 
         $data['events'] = $events;
         $data['sequential'] = isset($fields['timeline_sequential_mode']) ? $fields['timeline_sequential_mode'] : false;
+        $data['lang'] = (object) [
+            'configurationTitle' => $this->nameSingular,
+            'configurationMessage' => __('Add an event to display the timeline.', 'modularity-timeline'),
+        ];
+        $data['hasContent'] = !empty($data['events']);
+
         return $data;
     }
 
